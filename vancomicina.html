@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vancomicina - Tool Infermieristico Completo</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0056b3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vancomicina App">
+
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #e9ecef;
+            --danger: #dc3545;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #fd7e14;
+            --purple: #6f42c1;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 650px;
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            color: var(--primary);
+            margin-top: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group input {
+            flex: 2;
+        }
+
+        .input-group select {
+            flex: 1;
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .results-card {
+            background-color: var(--secondary);
+            border-left: 5px solid var(--primary);
+        }
+
+        .results-card h3 {
+            color: var(--primary);
+        }
+
+        .prop-card {
+            background-color: #fff3cd;
+            border-left: 5px solid var(--warning);
+        }
+
+        .prop-card h3 {
+            color: #856404;
+        }
+
+        .calc-card {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--success);
+        }
+
+        .calc-card h3 {
+            color: var(--success);
+        }
+
+        .infusion-card {
+            background-color: #e1f5fe;
+            border-left: 5px solid var(--info);
+        }
+
+        .infusion-card h3 {
+            color: var(--info);
+        }
+
+        .oral-card {
+            background-color: #f3e5f5;
+            border-left: 5px solid var(--purple);
+            display: none;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .oral-card h3 {
+            color: var(--purple);
+            margin-top: 0;
+        }
+
+        .alert-box {
+            background-color: #ffeeba;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .danger-box {
+            background-color: #f8d7da;
+            border-left: 5px solid var(--danger);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            color: #721c24;
+        }
+
+        .suggestion-box {
+            background-color: #e2e3e5;
+            border-left: 5px solid #6c757d;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #004494;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+        }
+
+        .btn-warning:hover {
+            background-color: #e36a0f;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-info {
+            background-color: var(--info);
+        }
+
+        .btn-info:hover {
+            background-color: #117a8b;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 14px;
+            background-color: #6c757d;
+            width: auto;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-small:hover {
+            background-color: #5a6268;
+        }
+
+        .result-highlight {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .imprecise {
+            color: var(--danger);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">← Torna alla Selezione Farmaci</a>
+        <h1>Vancocina A.P. (Vancomicina)</h1>
+        <p style="text-align: center; color: #666; margin-top: 0;">Flaconcino da 500 mg. Evitare la somministrazione
+            rapida.</p>
+
+        <div class="danger-box" style="margin-bottom: 20px; text-align: center;">
+            <strong>ASSOLUTAMENTE NO VIA INTRAMUSCOLARE (IM)</strong><br>
+            Rischio elevato di grave necrosi tissutale.
+        </div>
+
+        <h2>1. Preparazione Standard Flaconcino</h2>
+        <div class="form-group">
+            <label for="route">Via di somministrazione:</label>
+            <select id="route" onchange="updateForm()">
+                <option value="">-- Seleziona la via --</option>
+                <option value="IV">Endovenosa (Infezioni Sistemiche)</option>
+                <option value="ORAL">Orale / Sondino NG (Solo per C. Difficile)</option>
+            </select>
+        </div>
+
+        <div id="results-iv" class="card results-card">
+            <h3>Ricostituzione Endovenosa</h3>
+            <p><strong>1. Diluizione Primaria:</strong> Aggiungere <strong>10 ml</strong> di acqua sterile per iniezioni
+                nel flacone da 500 mg (Concentrazione ottenuta: <strong>50 mg/ml</strong>).</p>
+            <p><strong>2. Diluizione Finale:</strong> Prelevare la dose necessaria e aggiungerla ad <strong>almeno 100
+                    ml</strong> di solvente compatibile (NaCl 0,9%, Glucosio 5%, Ringer lattato).</p>
+            <div class="alert-box">
+                <strong>Note:</strong> La concentrazione finale nella sacca non dovrebbe superare i 5 mg/ml.
+            </div>
+            <div class="danger-box">
+                <strong>Avvertenze:</strong> Infondere LENTAMENTE. Incompatibile fisicamente con antibiotici
+                beta-lattamici (lavare la via tra le somministrazioni).
+            </div>
+        </div>
+
+        <div id="results-oral" class="oral-card">
+            <h3>Preparazione Orale</h3>
+            <p>Utilizzata <strong>solo</strong> per infezioni gastrointestinali da Clostridium difficile.</p>
+            <p><strong>Diluizione:</strong> Il contenuto del flacone (o la dose prelevata) va diluito in circa
+                <strong>50 ml di acqua</strong>.</p>
+            <div class="alert-box">
+                <strong>Note:</strong> Può essere bevuta (si possono aggiungere sciroppi dolci per migliorarne il
+                sapore) o somministrata tramite sondino naso-gastrico.
+            </div>
+        </div>
+
+        <h2>2. Calcolatore Dosi (Flacone 500 mg)</h2>
+        <p style="font-size: 0.9em; color: #555;">La diluizione standard raccomandata è con 10 ml (50 mg/ml), ma può
+            essere modificata per facilitare il prelievo.</p>
+
+        <div class="form-group">
+            <label for="prop-recon-input">Volume di solvente nel flaconcino (ml):</label>
+            <input type="number" id="prop-recon-input" value="10" min="5" step="0.5">
+        </div>
+
+        <div class="form-group">
+            <label for="desired-dose">Dose prescritta (Vancomicina):</label>
+            <div class="input-group">
+                <input type="number" id="desired-dose" placeholder="Es. 500, 250, 130" min="1" step="0.01">
+                <select id="dose-unit">
+                    <option value="mg">mg</option>
+                    <option value="g">g (Grammi)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn btn-warning" onclick="calculateProportion()">Calcola Volume da Prelevare</button>
+
+        <div id="prop-results" class="card prop-card">
+            <h3>Volume da Prelevare</h3>
+            <p>Dal flaconcino da 500 mg ricostituito con <span id="prop-recon"></span> ml di solvente:</p>
+            <p>Devi aspirare:</p>
+            <p><span id="prop-ml" class="result-highlight" style="color: #856404;"></span> <strong
+                    style="font-size: 1.2em;">ml</strong></p>
+
+            <div id="prop-suggestion" class="suggestion-box">
+                <strong>⚠️ Difficile da prelevare!</strong> Il valore non è preciso per una siringa standard da 0,5
+                ml.<br><br>
+                💡 <strong>Soluzione:</strong> Aggiungi al flacone in polvere <strong><span id="sugg-vdil"></span>
+                    ml</strong> di solvente in totale. Potrai così aspirare esattamente <strong><span
+                        id="sugg-vdraw"></span> ml</strong>.<br>
+                <button class="btn btn-small"
+                    onclick="applySuggestion('prop-recon-input', 'sugg-vdil', calculateProportion)">Applica
+                    Suggerimento</button>
+            </div>
+        </div>
+
+        <h2>3. Calcolo Posologico Pediatrico (1 mese - 12 anni)</h2>
+        <p style="font-size: 0.9em; color: #555;">Puoi variare la diluizione per un prelievo più preciso, utile
+            soprattutto con i bassi dosaggi pediatrici.</p>
+
+        <div class="form-group">
+            <label for="ped-recon-input">Volume di solvente nel flaconcino (ml):</label>
+            <input type="number" id="ped-recon-input" value="10" min="5" step="0.5">
+        </div>
+
+        <div class="form-group">
+            <label for="weight">Peso del bambino (kg):</label>
+            <input type="number" id="weight" placeholder="Es. 15" min="1" step="0.1">
+        </div>
+
+        <div class="form-group">
+            <label for="ped-route">Via e Indicazione:</label>
+            <select id="ped-route">
+                <option value="iv">Endovenosa (10-15 mg/kg ogni 6h)</option>
+                <option value="oral">Orale (Clostridium Diff. - 10 mg/kg ogni 6h)</option>
+            </select>
+        </div>
+
+        <button class="btn btn-success" onclick="calculatePediatric()">Calcola Dose Pediatrica</button>
+
+        <div id="calc-results" class="card calc-card">
+            <h3>Risultato Pediatrico</h3>
+            <p><strong>Dose Singola Consigliata:</strong> <span id="calc-mg" class="result-highlight"
+                    style="color: var(--success);"></span> mg</p>
+            <p><strong>Frequenza:</strong> Ogni 6 ore</p>
+            <hr style="border-top: 1px solid #ccc; margin: 15px 0;">
+            <p><strong>Volume da prelevare:</strong> <span id="calc-ml" class="result-highlight"
+                    style="color: var(--danger);"></span> ml</p>
+
+            <div id="ped-suggestion" class="suggestion-box">
+                <strong>⚠️ Difficile da prelevare!</strong> Il valore calcolato non è preciso su una siringa standard da
+                0,5 ml.<br><br>
+                💡 <strong>Soluzione ottimale:</strong> Ricostituisci il flacone inserendo <strong><span
+                        id="ped-sugg-vdil"></span> ml</strong> di solvente in totale. In questo modo potrai aspirare
+                esattamente <strong><span id="ped-sugg-vdraw"></span> ml</strong>.<br>
+                <button class="btn btn-small"
+                    onclick="applySuggestion('ped-recon-input', 'ped-sugg-vdil', calculatePediatric)">Applica
+                    Suggerimento</button>
+            </div>
+        </div>
+
+        <h2>4. Controllo Sicurezza Infusione (EV)</h2>
+        <p style="font-size: 0.9em; color: #555;">La Vancomicina causa "Sindrome dell'Uomo Rosso" se infusa troppo
+            velocemente. <strong>Regola d'oro: max 10 mg/min e MAI sotto i 60 minuti.</strong></p>
+
+        <div class="form-group">
+            <label for="inf-dose">Dose TOTALE inserita nella sacca (mg):</label>
+            <input type="number" id="inf-dose" placeholder="Es. 500, 1000" min="1">
+        </div>
+
+        <div class="form-group">
+            <label for="total-volume">Volume finale della sacca (ml):</label>
+            <input type="number" id="total-volume" placeholder="Es. 100, 250" min="1">
+        </div>
+
+        <div class="form-group">
+            <label for="infusion-time">Tempo di infusione desiderato (minuti):</label>
+            <input type="number" id="infusion-time" placeholder="Minimo 60" value="60" min="1">
+        </div>
+
+        <button class="btn btn-info" onclick="calculateInfusion()">Calcola e Verifica Sicurezza</button>
+
+        <div id="infusion-error" class="danger-box" style="display:none; margin-top:20px;">
+            <strong>⛔ ERRORE DI SICUREZZA ("RED MAN SYNDROME")</strong><br>
+            <span id="err-msg"></span><br>
+            Tempo minimo consentito per questa dose: <strong><span id="safe-time"></span> minuti</strong>.
+        </div>
+
+        <div id="infusion-results" class="card infusion-card">
+            <h3>Parametri di Infusione (Sicuri)</h3>
+            <p><strong>Velocità Pompa Volumetrica:</strong> <span id="inf-mlh" class="result-highlight"
+                    style="color: var(--info);"></span> ml/h</p>
+            <p><strong>Gocce al minuto (Standard 20 gtt/ml):</strong> <span id="inf-gtt" class="result-highlight"
+                    style="color: var(--info);"></span> gtt/min</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Funzioni Utilità ---
+        function isPrecise(value) {
+            let nearest = Math.round(value * 2) / 2;
+            return Math.abs(value - nearest) < 0.01;
+        }
+
+        // Nuova funzione per applicare il suggerimento e ricalcolare
+        function applySuggestion(inputId, suggId, calcFunction) {
+            const newVal = parseFloat(document.getElementById(suggId).innerText);
+            document.getElementById(inputId).value = newVal;
+            calcFunction();
+        }
+
+        // Algoritmo di ricerca migliorato che legge il solvente attuale
+        function findBestDilution(desiredMg, totalMg, currentDilution) {
+            let ratio = desiredMg / totalMg;
+            let bestDiff = Infinity;
+            let bestVdil = null;
+            let bestVdraw = null;
+
+            for (let vDil = 5; vDil <= 40; vDil += 0.5) {
+                let vDraw = vDil * ratio;
+                if (isPrecise(vDraw)) {
+                    let diff = Math.abs(vDil - currentDilution);
+                    if (diff < bestDiff) {
+                        bestDiff = diff; bestVdil = vDil; bestVdraw = vDraw;
+                    }
+                }
+            }
+            return { vDil: bestVdil, vDraw: bestVdraw };
+        }
+
+        // --- 1. Selezione Via ---
+        function updateForm() {
+            const route = document.getElementById('route').value;
+            const resIV = document.getElementById('results-iv');
+            const resOral = document.getElementById('results-oral');
+
+            resIV.style.display = 'none';
+            resOral.style.display = 'none';
+
+            if (route === 'IV') {
+                resIV.style.display = 'block';
+            } else if (route === 'ORAL') {
+                resOral.style.display = 'block';
+            }
+        }
+
+        // --- 2. Proporzioni ---
+        function calculateProportion() {
+            let desiredDose = parseFloat(document.getElementById('desired-dose').value);
+            const doseUnit = document.getElementById('dose-unit').value;
+            const reconVolume = parseFloat(document.getElementById('prop-recon-input').value);
+            const propResults = document.getElementById('prop-results');
+            const suggestionBox = document.getElementById('prop-suggestion');
+
+            if (!desiredDose || desiredDose <= 0 || !reconVolume || reconVolume <= 0) {
+                alert("Inserisci dosi e volumi validi.");
+                return;
+            }
+
+            if (doseUnit === 'g') { desiredDose = desiredDose * 1000; }
+
+            const availableDose = 500; // Flacone standard Vancocina
+            const mlToDraw = (desiredDose / availableDose) * reconVolume;
+
+            const mlSpan = document.getElementById('prop-ml');
+            mlSpan.innerText = mlToDraw.toFixed(2);
+            document.getElementById('prop-recon').innerText = reconVolume;
+
+            if (!isPrecise(mlToDraw)) {
+                mlSpan.classList.add('imprecise');
+                let best = findBestDilution(desiredDose, availableDose, reconVolume);
+                if (best.vDil !== null) {
+                    document.getElementById('sugg-vdil').innerText = best.vDil;
+                    document.getElementById('sugg-vdraw').innerText = best.vDraw.toFixed(1);
+                    suggestionBox.style.display = 'block';
+                } else {
+                    suggestionBox.style.display = 'none';
+                }
+            } else {
+                mlSpan.classList.remove('imprecise');
+                suggestionBox.style.display = 'none';
+            }
+
+            propResults.style.display = 'block';
+        }
+
+        // --- 3. Calcolatore Pediatrico ---
+        function calculatePediatric() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const route = document.getElementById('ped-route').value;
+            const reconVolume = parseFloat(document.getElementById('ped-recon-input').value);
+            const calcResults = document.getElementById('calc-results');
+            const suggestionBox = document.getElementById('ped-suggestion');
+
+            if (!weight || weight <= 0 || !reconVolume || reconVolume <= 0) {
+                alert("Inserisci un peso e un volume validi.");
+                return;
+            }
+
+            let doseMgPerKg = route === 'iv' ? 15 : 10; // Max range per IV, fisso 10 per Orale
+            let totalMg = weight * doseMgPerKg;
+
+            // Controllo Limiti Massimi Orali (max 2g/die = 500mg/dose q6h)
+            if (route === 'oral' && totalMg > 500) {
+                totalMg = 500;
+            }
+
+            const availableDose = 500;
+            let mlToDraw = (totalMg / availableDose) * reconVolume;
+
+            document.getElementById('calc-mg').innerText = totalMg.toFixed(0);
+
+            const mlSpan = document.getElementById('calc-ml');
+            mlSpan.innerText = mlToDraw.toFixed(2);
+
+            if (!isPrecise(mlToDraw)) {
+                mlSpan.classList.add('imprecise');
+                let best = findBestDilution(totalMg, availableDose, reconVolume);
+                if (best.vDil !== null) {
+                    document.getElementById('ped-sugg-vdil').innerText = best.vDil;
+                    document.getElementById('ped-sugg-vdraw').innerText = best.vDraw.toFixed(1);
+                    suggestionBox.style.display = 'block';
+                } else {
+                    suggestionBox.style.display = 'none';
+                }
+            } else {
+                mlSpan.classList.remove('imprecise');
+                suggestionBox.style.display = 'none';
+            }
+
+            calcResults.style.display = 'block';
+        }
+
+        // --- 4. Calcolatore Sicurezza Infusione ---
+        function calculateInfusion() {
+            const dose = parseFloat(document.getElementById('inf-dose').value);
+            const volume = parseFloat(document.getElementById('total-volume').value);
+            const timeInput = parseFloat(document.getElementById('infusion-time').value);
+
+            const infusionResults = document.getElementById('infusion-results');
+            const errorBox = document.getElementById('infusion-error');
+
+            if (!dose || dose <= 0 || !volume || volume <= 0 || !timeInput || timeInput <= 0) {
+                alert("Compila tutti i campi con valori validi.");
+                return;
+            }
+
+            // Regole Vancomicina: Minimo 60 min E Max 10 mg/min
+            let minTimeByRate = dose / 10;
+            let absoluteMinTime = Math.max(60, minTimeByRate);
+
+            if (timeInput < absoluteMinTime) {
+                infusionResults.style.display = 'none';
+                document.getElementById('safe-time').innerText = Math.ceil(absoluteMinTime);
+
+                if (timeInput < 60) {
+                    document.getElementById('err-msg').innerText = "La Vancomicina non deve MAI essere infusa in meno di 60 minuti.";
+                } else {
+                    document.getElementById('err-msg').innerText = "Velocità eccessiva (> 10 mg/min). Rischio di ipotensione grave e shock.";
+                }
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            // Se sicuro, esegui il calcolo
+            errorBox.style.display = 'none';
+
+            const mlPerHour = (volume / timeInput) * 60;
+            const dropsPerMinute = (volume * 20) / timeInput; // Standard 20 gtt
+
+            document.getElementById('inf-mlh').innerText = mlPerHour.toFixed(1);
+            document.getElementById('inf-gtt').innerText = Math.round(dropsPerMinute);
+
+            infusionResults.style.display = 'block';
+        }
+    </script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+    </script>
+
+</body>
+
+</html>

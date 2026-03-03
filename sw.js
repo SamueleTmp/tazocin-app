@@ -2,6 +2,8 @@ const CACHE_NAME = 'tazocin-app-v1';
 const urlsToCache = [
     './',
     './index.html',
+    './tazocin.html',
+    './vancomicina.html',
     './manifest.json',
     './icon-192.png',
     './icon-512.png'

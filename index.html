@@ -4,30 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tazocin - Tool Infermieristico</title>
-
+    <title>Tool Infermieristico Farmaci</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0056b3">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Tazocin App">
-
     <style>
-        :root {
-            --primary: #0056b3;
-            --secondary: #e9ecef;
-            --danger: #dc3545;
-            --success: #28a745;
-            --info: #17a2b8;
-            --warning: #fd7e14;
-            --text: #333;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
             background-color: #f4f7f6;
-            color: var(--text);
-            margin: 0;
             padding: 20px;
             display: flex;
             justify-content: center;
@@ -36,551 +19,52 @@
         .container {
             background-color: white;
             border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            max-width: 650px;
-            width: 100%;
             padding: 30px;
-            margin-bottom: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         h1 {
-            color: var(--primary);
-            text-align: center;
-            border-bottom: 2px solid var(--primary);
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
             padding-bottom: 10px;
-            margin-bottom: 25px;
         }
 
-        h2 {
-            font-size: 1.2em;
-            color: var(--primary);
-            margin-top: 30px;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            font-weight: bold;
+        .drug-btn {
             display: block;
-            margin-bottom: 8px;
-        }
-
-        select,
-        input {
-            width: 100%;
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-
-        .input-group {
-            display: flex;
-            gap: 10px;
-        }
-
-        .input-group input {
-            flex: 2;
-        }
-
-        .input-group select {
-            flex: 1;
-            background-color: #f8f9fa;
-        }
-
-        .card {
-            padding: 20px;
-            border-radius: 5px;
-            margin-top: 20px;
-            display: none;
-        }
-
-        .card h3 {
-            margin-top: 0;
-        }
-
-        .results-card {
-            background-color: var(--secondary);
-            border-left: 5px solid var(--primary);
-        }
-
-        .results-card h3 {
-            color: var(--primary);
-        }
-
-        .prop-card {
-            background-color: #fff3cd;
-            border-left: 5px solid var(--warning);
-        }
-
-        .prop-card h3 {
-            color: #856404;
-        }
-
-        .calc-card {
-            background-color: #e8f5e9;
-            border-left: 5px solid var(--success);
-        }
-
-        .calc-card h3 {
-            color: var(--success);
-        }
-
-        .infusion-card {
-            background-color: #e1f5fe;
-            border-left: 5px solid var(--info);
-        }
-
-        .infusion-card h3 {
-            color: var(--info);
-        }
-
-        .suggestion-box {
-            background-color: #e2e3e5;
-            border-left: 5px solid #6c757d;
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 5px;
-            display: none;
-        }
-
-        .btn {
-            background-color: var(--primary);
+            background-color: #0056b3;
             color: white;
-            border: none;
-            padding: 12px 20px;
-            font-size: 16px;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-            transition: background-color 0.3s;
-        }
-
-        .btn:hover {
-            background-color: #004494;
-        }
-
-        .btn-warning {
-            background-color: var(--warning);
-        }
-
-        .btn-warning:hover {
-            background-color: #e36a0f;
-        }
-
-        .btn-success {
-            background-color: var(--success);
-        }
-
-        .btn-success:hover {
-            background-color: #218838;
-        }
-
-        .btn-info {
-            background-color: var(--info);
-        }
-
-        .btn-info:hover {
-            background-color: #117a8b;
-        }
-
-        .btn-small {
-            padding: 8px 12px;
-            font-size: 14px;
-            background-color: #6c757d;
-            width: auto;
-            display: inline-block;
-            margin-top: 10px;
-        }
-
-        .btn-small:hover {
-            background-color: #5a6268;
-        }
-
-        .result-highlight {
-            font-size: 1.3em;
+            padding: 15px;
+            margin: 15px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
             font-weight: bold;
+            transition: 0.3s;
         }
 
-        .imprecise {
-            color: var(--danger);
+        .drug-btn:hover {
+            background-color: #004494;
         }
     </style>
 </head>
 
 <body>
-
     <div class="container">
-        <h1>Tazocin (Pip/Taz)</h1>
-        <p style="text-align: center; color: #666;">Strumento per la gestione e somministrazione sicura del farmaco.</p>
+        <h1>Tool Infermieristico</h1>
+        <p>Seleziona il farmaco da preparare:</p>
 
-        <h2>1. Preparazione Standard Flaconcino</h2>
-        <div class="form-group">
-            <label for="route">Via di somministrazione:</label>
-            <select id="route" onchange="updateForm()">
-                <option value="">-- Seleziona la via --</option>
-                <option value="IV">Endovenosa (Infusione 30 min)</option>
-                <option value="IM">Intramuscolare</option>
-            </select>
-        </div>
-
-        <div class="form-group" id="dosage-group" style="display: none;">
-            <label for="dosage">Dosaggio Flaconcino:</label>
-            <select id="dosage" onchange="showResults()">
-                <option value="">-- Seleziona il dosaggio --</option>
-            </select>
-        </div>
-
-        <div id="results" class="card results-card">
-            <h3>Istruzioni di Ricostituzione</h3>
-            <p><strong>Solvente e Volume:</strong> <span id="res-volume"></span></p>
-            <p id="dilution-info" style="display:none;"><strong>Ulteriore Diluizione (es. a 50-150ml):</strong> NaCl
-                0,9%, Glucosio 5%, Ringer lattato, Ringer acetato.</p>
-        </div>
-
-        <h2>2. Calcolatore Proporzioni (Dosi Custom)</h2>
-        <p style="font-size: 0.9em; color: #555;">Calcolo esatto per siringhe con sensibilità di 0,5 ml.</p>
-
-        <div class="form-group">
-            <label for="vial-type">Flaconcino a disposizione (EV):</label>
-            <select id="vial-type" onchange="updateDefaultDilution('vial-type', 'prop-recon-input')">
-                <option value="2250">2 g + 0,25 g = 2,25 g totali</option>
-                <option value="4500" selected>4 g + 0,5 g = 4,5 g totali</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="prop-recon-input">Volume di solvente nel flaconcino (ml):</label>
-            <input type="number" id="prop-recon-input" value="20" min="5" step="0.5">
-        </div>
-
-        <div class="form-group">
-            <label for="desired-dose">Dose totale prescritta (Pip + Taz):</label>
-            <div class="input-group">
-                <input type="number" id="desired-dose" placeholder="Es. 2250, 4.5, 3375" min="0.1" step="0.01">
-                <select id="dose-unit">
-                    <option value="mg">mg</option>
-                    <option value="g">g (Grammi)</option>
-                </select>
-            </div>
-        </div>
-
-        <button class="btn btn-warning" onclick="calculateProportion()">Calcola Volume da Prelevare</button>
-
-        <div id="prop-results" class="card prop-card">
-            <h3>Volume da Prelevare</h3>
-            <p>Dal flaconcino da <span id="prop-vial"></span> (ricostituito con <span id="prop-recon"></span> ml di
-                solvente):</p>
-            <p>Devi aspirare:</p>
-            <p><span id="prop-ml" class="result-highlight" style="color: #856404;"></span> <strong
-                    style="font-size: 1.2em;">ml</strong></p>
-
-            <div id="prop-suggestion" class="suggestion-box">
-                <strong>⚠️ Difficile da prelevare!</strong> Il valore calcolato non è preciso su una siringa standard da
-                0,5 ml.<br><br>
-                💡 <strong>Soluzione ottimale:</strong> Ricostituisci il flacone inserendo <strong><span
-                        id="sugg-vdil"></span> ml</strong> di solvente in totale. In questo modo potrai aspirare
-                esattamente <strong><span id="sugg-vdraw"></span> ml</strong>.<br>
-                <button class="btn btn-small"
-                    onclick="applySuggestion('prop-recon-input', 'sugg-vdil', calculateProportion)">Applica
-                    Suggerimento</button>
-            </div>
-        </div>
-
-        <h2>3. Calcolo Dosaggio Pediatrico (2-12 anni)</h2>
-
-        <div class="form-group">
-            <label for="ped-vial-type">Flaconcino a disposizione (EV):</label>
-            <select id="ped-vial-type" onchange="updateDefaultDilution('ped-vial-type', 'ped-recon-input')">
-                <option value="2250">2 g + 0,25 g = 2,25 g totali</option>
-                <option value="4500" selected>4 g + 0,5 g = 4,5 g totali</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="ped-recon-input">Volume di solvente nel flaconcino (ml):</label>
-            <input type="number" id="ped-recon-input" value="20" min="5" step="0.5">
-        </div>
-
-        <div class="form-group">
-            <label for="weight">Peso del bambino (kg):</label>
-            <input type="number" id="weight" placeholder="Es. 15" min="1" step="0.1">
-        </div>
-
-        <div class="form-group">
-            <label for="indication">Indicazione clinica:</label>
-            <select id="indication">
-                <option value="abd">Infezioni addominali (112,5 mg totali/kg)</option>
-                <option value="wbc">Neutropenia (90 mg totali/kg)</option>
-            </select>
-        </div>
-
-        <button class="btn btn-success" onclick="calculatePediatric()">Calcola Dose Pediatrica</button>
-
-        <div id="calc-results" class="card calc-card">
-            <h3>Risultato Pediatrico</h3>
-            <p><strong>Dose Totale:</strong> <span id="calc-mg" class="result-highlight"
-                    style="color: var(--success);"></span> mg</p>
-            <p><strong>Frequenza:</strong> <span id="calc-freq"></span></p>
-            <hr style="border-top: 1px solid #ccc; margin: 15px 0;">
-            <p><strong>Devi aspirare:</strong> <span id="calc-ml" class="result-highlight"
-                    style="color: var(--danger);"></span> ml</p>
-
-            <div id="ped-suggestion" class="suggestion-box">
-                <strong>⚠️ Difficile da prelevare!</strong> Il valore calcolato non è preciso su una siringa standard da
-                0,5 ml.<br><br>
-                💡 <strong>Soluzione ottimale:</strong> Ricostituisci il flacone inserendo <strong><span
-                        id="ped-sugg-vdil"></span> ml</strong> di solvente in totale. In questo modo potrai aspirare
-                esattamente <strong><span id="ped-sugg-vdraw"></span> ml</strong>.<br>
-                <button class="btn btn-small"
-                    onclick="applySuggestion('ped-recon-input', 'ped-sugg-vdil', calculatePediatric)">Applica
-                    Suggerimento</button>
-            </div>
-        </div>
-
-        <h2>4. Velocità Infusione Endovenosa (30 min)</h2>
-
-        <div class="form-group">
-            <label for="total-volume">Volume finale nella sacca/flacone (ml):</label>
-            <input type="number" id="total-volume" placeholder="Es. 50, 100, 150" min="1">
-        </div>
-
-        <div class="form-group">
-            <label for="drop-factor">Fattore goccia (se a gravità):</label>
-            <select id="drop-factor">
-                <option value="20">20 gtt/ml (Standard Adulti)</option>
-                <option value="15">15 gtt/ml (Macrogocciolatore)</option>
-                <option value="60">60 gtt/ml (Microgocciolatore)</option>
-            </select>
-        </div>
-
-        <button class="btn btn-info" onclick="calculateInfusion()">Calcola Velocità</button>
-
-        <div id="infusion-results" class="card infusion-card">
-            <h3>Parametri di Infusione</h3>
-            <p><strong>Pompa Volumetrica:</strong> <span id="inf-mlh" class="result-highlight"
-                    style="color: var(--info);"></span> ml/h</p>
-            <hr style="border-top: 1px solid #ccc; margin: 15px 0;">
-            <p><strong>A Gravità (Deflussore):</strong> <span id="inf-gtt" class="result-highlight"
-                    style="color: var(--info);"></span> gocce / minuto</p>
-        </div>
-
+        <a href="tazocin.html" class="drug-btn">Tazocin (Piperacillina/Tazobactam)</a>
+        <a href="vancomicina.html" class="drug-btn">Vancocina (Vancomicina)</a>
     </div>
 
     <script>
-        // --- Funzioni di utilità per Siringhe 0.5ml ---
-        function isPrecise(value) {
-            let nearest = Math.round(value * 2) / 2;
-            return Math.abs(value - nearest) < 0.01;
-        }
-
-        function findBestDilution(desiredMg, totalMg, currentDilution) {
-            let ratio = desiredMg / totalMg;
-            let bestDiff = Infinity;
-            let bestVdil = null;
-            let bestVdraw = null;
-
-            // Cerca un volume di diluizione ottimale tra 5 ml e 45 ml a scaglioni di 0.5 ml
-            for (let vDil = 5; vDil <= 45; vDil += 0.5) {
-                let vDraw = vDil * ratio;
-                if (isPrecise(vDraw)) {
-                    let diff = Math.abs(vDil - currentDilution);
-                    if (diff < bestDiff) {
-                        bestDiff = diff;
-                        bestVdil = vDil;
-                        bestVdraw = vDraw;
-                    }
-                }
-            }
-            return { vDil: bestVdil, vDraw: bestVdraw };
-        }
-
-        function applySuggestion(inputId, suggId, calcFunction) {
-            const newVal = parseFloat(document.getElementById(suggId).innerText);
-            document.getElementById(inputId).value = newVal;
-            calcFunction(); // Ricalcola con il nuovo valore
-        }
-
-        function updateDefaultDilution(vialSelectId, inputReconId) {
-            const vial = document.getElementById(vialSelectId).value;
-            document.getElementById(inputReconId).value = vial === "2250" ? 10 : 20;
-        }
-
-        // --- 1. Diluizione Standard ---
-        function updateForm() {
-            const route = document.getElementById('route').value;
-            const dosageGroup = document.getElementById('dosage-group');
-            const dosageSelect = document.getElementById('dosage');
-            const results = document.getElementById('results');
-
-            dosageSelect.innerHTML = '<option value="">-- Seleziona il dosaggio --</option>';
-            results.style.display = 'none';
-
-            if (route === 'IV') {
-                dosageGroup.style.display = 'block';
-                dosageSelect.innerHTML += '<option value="2g">2 g / 0,25 g</option>';
-                dosageSelect.innerHTML += '<option value="4g">4 g / 0,5 g</option>';
-            } else if (route === 'IM') {
-                dosageGroup.style.display = 'block';
-                dosageSelect.innerHTML += '<option value="2g_im">2 g + 0,25 g / 4 ml</option>';
-            } else {
-                dosageGroup.style.display = 'none';
-            }
-        }
-
-        function showResults() {
-            const route = document.getElementById('route').value;
-            const dosage = document.getElementById('dosage').value;
-            const results = document.getElementById('results');
-            const dilutionInfo = document.getElementById('dilution-info');
-
-            if (!dosage) { results.style.display = 'none'; return; }
-            results.style.display = 'block';
-
-            if (route === 'IV') {
-                dilutionInfo.style.display = 'block';
-                if (dosage === '2g') {
-                    document.getElementById('res-volume').innerHTML = "Aggiungere <strong>10 ml</strong> di solvente compatibile.";
-                } else if (dosage === '4g') {
-                    document.getElementById('res-volume').innerHTML = "Aggiungere <strong>20 ml</strong> di solvente compatibile.";
-                }
-            } else if (route === 'IM') {
-                dilutionInfo.style.display = 'none';
-                document.getElementById('res-volume').innerHTML = "Usare l'apposita fiala solvente da <strong>4 ml</strong> in dotazione.";
-            }
-        }
-
-        // --- 2. Proporzioni (con Auto-Suggerimento Siringa) ---
-        function calculateProportion() {
-            let desiredDose = parseFloat(document.getElementById('desired-dose').value);
-            const doseUnit = document.getElementById('dose-unit').value;
-            const vialType = document.getElementById('vial-type').value;
-            const reconVolume = parseFloat(document.getElementById('prop-recon-input').value);
-            const propResults = document.getElementById('prop-results');
-            const suggestionBox = document.getElementById('prop-suggestion');
-
-            if (!desiredDose || desiredDose <= 0 || !reconVolume || reconVolume <= 0) {
-                alert("Inserisci valori validi per dose e volume di ricostituzione.");
-                return;
-            }
-
-            if (doseUnit === 'g') { desiredDose = desiredDose * 1000; }
-
-            const availableDose = parseFloat(vialType);
-            const mlToDraw = (desiredDose / availableDose) * reconVolume;
-
-            const mlSpan = document.getElementById('prop-ml');
-            mlSpan.innerText = mlToDraw.toFixed(2);
-
-            document.getElementById('prop-vial').innerText = availableDose === 2250 ? "2,25 g" : "4,5 g";
-            document.getElementById('prop-recon').innerText = reconVolume;
-
-            // Gestione sensibilità siringa 0.5ml
-            if (!isPrecise(mlToDraw)) {
-                mlSpan.classList.add('imprecise');
-                let best = findBestDilution(desiredDose, availableDose, reconVolume);
-                if (best.vDil !== null) {
-                    document.getElementById('sugg-vdil').innerText = best.vDil;
-                    document.getElementById('sugg-vdraw').innerText = best.vDraw.toFixed(1);
-                    suggestionBox.style.display = 'block';
-                } else {
-                    suggestionBox.style.display = 'none';
-                }
-            } else {
-                mlSpan.classList.remove('imprecise');
-                suggestionBox.style.display = 'none';
-            }
-
-            propResults.style.display = 'block';
-        }
-
-        // --- 3. Calcolatore Pediatrico (con Auto-Suggerimento Siringa) ---
-        function calculatePediatric() {
-            const weight = parseFloat(document.getElementById('weight').value);
-            const indication = document.getElementById('indication').value;
-            const vialType = document.getElementById('ped-vial-type').value;
-            const reconVolume = parseFloat(document.getElementById('ped-recon-input').value);
-            const calcResults = document.getElementById('calc-results');
-            const suggestionBox = document.getElementById('ped-suggestion');
-
-            if (!weight || weight <= 0 || !reconVolume || reconVolume <= 0) {
-                alert("Inserisci un peso e un volume validi.");
-                return;
-            }
-
-            let doseMgPerKgTotal = indication === 'abd' ? 112.5 : 90;
-            let frequency = indication === 'abd' ? 'Ogni 8 ore' : 'Ogni 6 ore';
-            let totalMg = weight * doseMgPerKgTotal;
-
-            if (totalMg > 4500) {
-                totalMg = 4500;
-                frequency += " (Raggiunta dose singola massima di 4,5 g)";
-            }
-
-            const availableDose = parseFloat(vialType);
-            let mlToDraw = (totalMg / availableDose) * reconVolume;
-
-            document.getElementById('calc-mg').innerText = totalMg.toFixed(0);
-            document.getElementById('calc-freq').innerText = frequency;
-
-            const mlSpan = document.getElementById('calc-ml');
-            mlSpan.innerText = mlToDraw.toFixed(2);
-
-            // Gestione sensibilità siringa 0.5ml
-            if (!isPrecise(mlToDraw)) {
-                mlSpan.classList.add('imprecise');
-                let best = findBestDilution(totalMg, availableDose, reconVolume);
-                if (best.vDil !== null) {
-                    document.getElementById('ped-sugg-vdil').innerText = best.vDil;
-                    document.getElementById('ped-sugg-vdraw').innerText = best.vDraw.toFixed(1);
-                    suggestionBox.style.display = 'block';
-                } else {
-                    suggestionBox.style.display = 'none';
-                }
-            } else {
-                mlSpan.classList.remove('imprecise');
-                suggestionBox.style.display = 'none';
-            }
-
-            calcResults.style.display = 'block';
-        }
-
-        // --- 4. Calcolatore Infusione ---
-        function calculateInfusion() {
-            const volume = parseFloat(document.getElementById('total-volume').value);
-            const dropFactor = parseFloat(document.getElementById('drop-factor').value);
-            const infusionResults = document.getElementById('infusion-results');
-            const time = 30; // Minuti fissi per Tazocin
-
-            if (!volume || volume <= 0) {
-                alert("Inserisci un volume totale valido.");
-                return;
-            }
-
-            const mlPerHour = (volume / time) * 60;
-            const dropsPerMinute = (volume * dropFactor) / time;
-
-            document.getElementById('inf-mlh').innerText = mlPerHour.toFixed(1);
-            document.getElementById('inf-gtt').innerText = Math.round(dropsPerMinute);
-
-            infusionResults.style.display = 'block';
-        }
-    </script>
-
-    <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js');
-            });
+            navigator.serviceWorker.register('sw.js');
         }
     </script>
-
 </body>
 
 </html>
