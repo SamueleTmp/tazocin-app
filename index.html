@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0056b3">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tazocin App">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tazocin - Tool Infermieristico Completo</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #e9ecef;
+            --danger: #dc3545;
+            --success: #28a745;
+            --info: #17a2b8;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 650px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            color: var(--primary);
+            margin-top: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .results-card {
+            background-color: var(--secondary);
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .calc-card {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .infusion-card {
+            background-color: #e1f5fe;
+            border-left: 5px solid var(--info);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .warning {
+            background-color: #ffeeba;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .danger {
+            background-color: #f8d7da;
+            border-left: 5px solid var(--danger);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            color: #721c24;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #004494;
+        }
+
+        .btn-info {
+            background-color: var(--info);
+        }
+
+        .btn-info:hover {
+            background-color: #117a8b;
+        }
+
+        .result-highlight {
+            font-size: 1.3em;
+            color: var(--primary);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Tazocin (Piperacillina/Tazobactam)</h1>
+        <p style="text-align: center; color: #666;">Tool di supporto per diluizione, posologia e infusione.</p>
+
+        <h2>1. Preparazione Standard</h2>
+        <div class="form-group">
+            <label for="route">Via di somministrazione:</label>
+            <select id="route" onchange="updateForm()">
+                <option value="">-- Seleziona la via --</option>
+                <option value="IV">Endovenosa (Infusione 30 min)</option>
+                <option value="IM">Intramuscolare</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="dosage-group" style="display: none;">
+            <label for="dosage">Dosaggio Flaconcino:</label>
+            <select id="dosage" onchange="showResults()">
+                <option value="">-- Seleziona il dosaggio --</option>
+            </select>
+        </div>
+
+        <div id="results" class="results-card">
+            <h3 style="margin-top:0; color: var(--primary);">Istruzioni di Preparazione</h3>
+            <p><strong>Solvente e Volume:</strong> <span id="res-volume"></span></p>
+            <p id="dilution-info" style="display:none;"><strong>Ulteriore Diluizione (es. a 50-150ml):</strong> NaCl
+                0,9%, Glucosio 5%, Ringer lattato, Ringer acetato.</p>
+
+            <div class="warning">
+                <strong>Note:</strong> <span id="res-notes"></span>
+            </div>
+            <div class="danger">
+                <strong>Avvertenze:</strong> <span id="res-incompatibilities"></span>
+            </div>
+        </div>
+
+        <h2>2. Calcolo Dosaggio Pediatrico (2-12 anni) - EV</h2>
+        <div class="form-group">
+            <label for="weight">Peso del bambino (kg):</label>
+            <input type="number" id="weight" placeholder="Es. 15" min="1" step="0.1">
+        </div>
+
+        <div class="form-group">
+            <label for="indication">Indicazione clinica:</label>
+            <select id="indication">
+                <option value="abd">Infezioni addominali (100 mg/kg ogni 8h)</option>
+                <option value="wbc">Basso numero globuli bianchi (80 mg/kg ogni 6h)</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="calculateDose()">Calcola Dose</button>
+
+        <div id="calc-results" class="calc-card">
+            <h3 style="color: var(--success); margin-top: 0;">Risultato Calcolo</h3>
+            <p><strong>Dose Piperacillina richiesta:</strong> <span id="calc-mg" class="result-highlight"
+                    style="color: var(--success);"></span> mg</p>
+            <p><strong>Frequenza somministrazione:</strong> <span id="calc-freq"></span></p>
+            <hr style="border-top: 1px solid #ccc; margin: 15px 0;">
+            <p><strong>Preparazione pratica:</strong> Ricostituire un flaconcino da 2g con 10ml o 4g con 20ml (conc. 200
+                mg/ml).</p>
+            <p><strong>Volume da prelevare dal flaconcino:</strong> <span id="calc-ml" class="result-highlight"
+                    style="color: var(--danger);"></span> ml</p>
+        </div>
+
+        <h2>3. Calcolatore Velocità Infusione (EV)</h2>
+        <p style="font-size: 0.9em; color: #555;">Il Tazocin si somministra in 30 minuti. Inserisci il volume totale
+            della sacca/flacone preparato.</p>
+
+        <div class="form-group">
+            <label for="total-volume">Volume totale da infondere (ml):</label>
+            <input type="number" id="total-volume" placeholder="Es. 50, 100, 150" min="1">
+        </div>
+
+        <div class="form-group">
+            <label for="infusion-time">Tempo di infusione (minuti):</label>
+            <input type="number" id="infusion-time" value="30" min="1">
+        </div>
+
+        <div class="form-group">
+            <label for="drop-factor">Fattore goccia del deflussore (gtt/ml):</label>
+            <select id="drop-factor">
+                <option value="20">20 gtt/ml (Standard Adulti)</option>
+                <option value="15">15 gtt/ml (Macrogocciolatore)</option>
+                <option value="60">60 gtt/ml (Microgocciolatore / Pediatrico)</option>
+            </select>
+        </div>
+
+        <button class="btn btn-info" onclick="calculateInfusion()">Calcola Velocità</button>
+
+        <div id="infusion-results" class="infusion-card">
+            <h3 style="color: var(--info); margin-top: 0;">Parametri di Infusione</h3>
+            <p><strong>Impostazione Pompa Volumetrica:</strong></p>
+            <p><span id="inf-mlh" class="result-highlight" style="color: var(--info);"></span> ml/h</p>
+            <hr style="border-top: 1px solid #ccc; margin: 15px 0;">
+            <p><strong>Impostazione a Gravità (Deflussore):</strong></p>
+            <p><span id="inf-gtt" class="result-highlight" style="color: var(--info);"></span> gocce / minuto</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Logica Sezione 1: Diluizione Standard ---
+        function updateForm() {
+            const route = document.getElementById('route').value;
+            const dosageGroup = document.getElementById('dosage-group');
+            const dosageSelect = document.getElementById('dosage');
+            const results = document.getElementById('results');
+
+            dosageSelect.innerHTML = '<option value="">-- Seleziona il dosaggio --</option>';
+            results.style.display = 'none';
+
+            if (route === 'IV') {
+                dosageGroup.style.display = 'block';
+                dosageSelect.innerHTML += '<option value="2g">2 g / 0,25 g</option>';
+                dosageSelect.innerHTML += '<option value="4g">4 g / 0,5 g</option>';
+            } else if (route === 'IM') {
+                dosageGroup.style.display = 'block';
+                dosageSelect.innerHTML += '<option value="2g_im">2 g + 0,25 g / 4 ml</option>';
+            } else {
+                dosageGroup.style.display = 'none';
+            }
+        }
+
+        function showResults() {
+            const route = document.getElementById('route').value;
+            const dosage = document.getElementById('dosage').value;
+            const results = document.getElementById('results');
+            const dilutionInfo = document.getElementById('dilution-info');
+
+            if (!dosage) { results.style.display = 'none'; return; }
+            results.style.display = 'block';
+
+            if (route === 'IV') {
+                dilutionInfo.style.display = 'block';
+                document.getElementById('res-incompatibilities').innerHTML = "Non miscelare con aminoglicosidi nella stessa siringa/flacone. Non usare con solo bicarbonato di sodio.";
+                if (dosage === '2g') {
+                    document.getElementById('res-volume').innerHTML = "Aggiungere <strong>10 ml</strong> di solvente compatibile.";
+                    document.getElementById('res-notes').innerHTML = "Agitare fino a dissoluzione (5-10 min). Somministrare come infusione EV in 30 min.";
+                } else if (dosage === '4g') {
+                    document.getElementById('res-volume').innerHTML = "Aggiungere <strong>20 ml</strong> di solvente compatibile.";
+                    document.getElementById('res-notes').innerHTML = "Agitare fino a dissoluzione (5-10 min). Somministrare come infusione EV in 30 min.";
+                }
+            } else if (route === 'IM') {
+                dilutionInfo.style.display = 'none';
+                document.getElementById('res-volume').innerHTML = "Usare l'apposita fiala solvente da <strong>4 ml</strong> in dotazione (contiene Lidocaina).";
+                document.getElementById('res-notes').innerHTML = "Agitare fino a dissoluzione (10 min). Iniettare in profondità nel muscolo.";
+                document.getElementById('res-incompatibilities').innerHTML = "Esclusivo uso intramuscolare. NON superare 2g/0,25g per singolo sito di iniezione.";
+            }
+        }
+
+        // --- Logica Sezione 2: Calcolatore Pediatrico ---
+        function calculateDose() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const indication = document.getElementById('indication').value;
+            const calcResults = document.getElementById('calc-results');
+
+            if (!weight || weight <= 0) {
+                alert("Inserisci un peso valido in kg.");
+                return;
+            }
+
+            let doseMgPerKg = indication === 'abd' ? 100 : 80;
+            let frequency = indication === 'abd' ? 'Ogni 8 ore' : 'Ogni 6 ore';
+            let totalMg = weight * doseMgPerKg;
+
+            if (totalMg > 4000) {
+                totalMg = 4000;
+                frequency += " (Raggiunta dose singola massima di 4g)";
+            }
+
+            let mlToDraw = totalMg / 200; // basato su ricostituzione standard
+
+            document.getElementById('calc-mg').innerText = totalMg.toFixed(0);
+            document.getElementById('calc-freq').innerText = frequency;
+            document.getElementById('calc-ml').innerText = mlToDraw.toFixed(1);
+
+            calcResults.style.display = 'block';
+        }
+
+        // --- Logica Sezione 3: Calcolatore Infusione ---
+        function calculateInfusion() {
+            const volume = parseFloat(document.getElementById('total-volume').value);
+            const time = parseFloat(document.getElementById('infusion-time').value);
+            const dropFactor = parseFloat(document.getElementById('drop-factor').value);
+            const infusionResults = document.getElementById('infusion-results');
+
+            if (!volume || volume <= 0 || !time || time <= 0) {
+                alert("Inserisci valori validi per volume e tempo.");
+                return;
+            }
+
+            // Calcolo ml/h (Pompa)
+            // Formula: (Volume / Tempo in minuti) * 60
+            const mlPerHour = (volume / time) * 60;
+
+            // Calcolo Gocce/minuto (Gravità)
+            // Formula: (Volume * Fattore Goccia) / Tempo in minuti
+            const dropsPerMinute = (volume * dropFactor) / time;
+
+            document.getElementById('inf-mlh').innerText = mlPerHour.toFixed(1);
+            document.getElementById('inf-gtt').innerText = Math.round(dropsPerMinute);
+
+            infusionResults.style.display = 'block';
+        }
+    </script>
+
+    <script>
+        // Registrazione del Service Worker per il funzionamento offline
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registrato con successo: ', registration.scope);
+                    }, err => {
+                        console.log('Registrazione ServiceWorker fallita: ', err);
+                    });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
